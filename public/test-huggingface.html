@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Hugging Face API</title>
+    <script src="https://cdn.jsdelivr.net/npm/@huggingface/inference@4.9.0/+esm"></script>
+</head>
+<body>
+    <h1>Test Hugging Face API</h1>
+    <button id="testButton">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testButton').addEventListener('click', async () => {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                // Using a placeholder for the API key - in a real application, this would be provided securely
+                const apiKey = prompt("Please enter your Hugging Face API key:");
+                if (!apiKey) {
+                    resultDiv.innerHTML = 'API key is required';
+                    return;
+                }
+                
+                const hf = new HuggingFaceInference.HfInference(apiKey);
+                
+                const response = await hf.textGeneration({
+                    model: 'mistralai/Mistral-7B-Instruct-v0.3',
+                    inputs: 'Explain what React is in one sentence.',
+                    parameters: {
+                        max_new_tokens: 100,
+                        temperature: 0.7,
+                    }
+                });
+                
+                resultDiv.innerHTML = `<pre>${JSON.stringify(response, null, 2)}</pre>`;
+                console.log('API Response:', response);
+            } catch (error) {
+                resultDiv.innerHTML = `Error: ${error.message}`;
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
