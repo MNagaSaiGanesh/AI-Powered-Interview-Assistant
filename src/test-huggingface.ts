@@ -1,10 +1,11 @@
 import { HfInference } from '@huggingface/inference';
 
 // Test the Hugging Face API with an API key from environment variables
-const API_KEY = process.env.HUGGING_FACE_API_KEY || '';
+// Using Vite's import.meta.env instead of Node.js process.env
+const API_KEY = import.meta.env.VITE_HUGGINGFACE_API_KEY || '';
 
 if (!API_KEY) {
-  console.warn('HUGGING_FACE_API_KEY environment variable not set. API calls will fail.');
+  console.warn('VITE_HUGGINGFACE_API_KEY environment variable not set. API calls will fail.');
 }
 
 const hf = new HfInference(API_KEY);
@@ -15,7 +16,7 @@ async function testHuggingFace() {
     
     // Skip the API call if no API key is provided
     if (!API_KEY) {
-      throw new Error('Hugging Face API key is not set. Please set the HUGGING_FACE_API_KEY environment variable.');
+      throw new Error('Hugging Face API key is not set. Please set the VITE_HUGGINGFACE_API_KEY environment variable.');
     }
     
     const response = await hf.textGeneration({
